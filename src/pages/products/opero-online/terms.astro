@@ -1,0 +1,52 @@
+---
+import Base from "@/layouts/Base.astro";
+import { LegalPage } from "@/components/site/LegalPage";
+import "@/styles.css";
+---
+
+<Base
+  title="Kullanım Koşulları — Opero Online — Bugalgo"
+  description="Opero Online kullanım koşullarının özeti: hesap, deneme süresi, abonelik, veri sahipliği. Bağlayıcı metin operoonline.com'dadır."
+  ogTitle="Kullanım Koşulları — Opero Online"
+  canonical="https://bugalgo.com/products/opero-online/terms/"
+>
+  <LegalPage
+    client:load
+    title="Kullanım Koşulları"
+    date="Son güncelleme: 07.12.2026"
+    productName="Opero Online"
+    productIconUrl="/images/products/opero-online.png"
+    breadcrumbs={[
+      { label: "Bugalgo", href: "/" },
+      { label: "Ürünler", href: "/products/" },
+      { label: "Opero Online", href: "/products/opero-online/" },
+      { label: "Kullanım" },
+    ]}
+  >
+    <div class="rounded-xl border border-border bg-card/60 p-4 text-sm">
+      Bu sayfa bir özettir. Opero Online için bağlayıcı metin, uygulamanın kendi sitesinde yayımlanan
+      <a href="https://operoonline.com/kullanim-kosullari" class="text-primary underline" target="_blank" rel="noopener">Kullanım Koşulları</a>'dır.
+      İkisi arasında fark olursa o metin esas alınır.
+    </div>
+
+    <h2 class="text-xl font-bold mt-6 mb-2">1. Hizmet</h2>
+    <p>Opero Online, işletmelerin iş, müşteri, ziyaret, araç ve maliyet kayıtlarını yönetmesi için internet üzerinden sunulan bir yazılım hizmetidir (SaaS). Hizmete <a href="https://operoonline.com" class="text-primary underline" target="_blank" rel="noopener">operoonline.com</a> üzerinden erişilir.</p>
+
+    <h2 class="text-xl font-bold mt-6 mb-2">2. Hesap ve kullanıcılar</h2>
+    <p>Firma hesabını açan kişi yönetici olur ve firmadaki diğer kullanıcıları yönetir. Kullanıcılar giriş bilgilerini gizli tutmakla, firma da hesabı altındaki kullanımdan sorumludur.</p>
+
+    <h2 class="text-xl font-bold mt-6 mb-2">3. Deneme ve abonelik</h2>
+    <p>Yeni firma hesapları 14 günlük ücretsiz deneme ile başlar. Deneme ya da abonelik sona erdiğinde veriler silinmez; hesap yalnızca görüntüleme moduna geçer. Abonelik koşulları ve fiyatlar firmaya ayrıca bildirilir.</p>
+
+    <h2 class="text-xl font-bold mt-6 mb-2">4. Veri sahipliği</h2>
+    <p>Firmanın uygulamaya girdiği veriler firmaya aittir. Firma, bu verilerin hukuka uygun şekilde toplanmasından ve kişisel veriler bakımından KVKK'ya uyumdan veri sorumlusu olarak sorumludur. Veri işleme ayrıntıları için <a href="/products/opero-online/privacy/" class="text-primary underline">Gizlilik ve KVKK</a> sayfasına bakın.</p>
+
+    <h2 class="text-xl font-bold mt-6 mb-2">5. Kabul edilebilir kullanım</h2>
+    <p>Hizmet; yetkisiz erişim girişimi, başka firmaların verilerine ulaşma çabası, hizmetin işleyişini bozacak otomatik kullanım veya hukuka aykırı içerik için kullanılamaz.</p>
+
+    <h2 class="text-xl font-bold mt-6 mb-2">6. Değişiklikler ve iletişim</h2>
+    <p>Hizmet ve bu koşullar zaman içinde güncellenebilir; önemli değişiklikler duyurulur. Sorularınız için <a href="mailto:destek@operoonline.com" class="text-primary underline">destek@operoonline.com</a> adresine veya <a href="/contact/" class="text-primary underline">iletişim sayfasına</a> yazabilirsiniz.</p>
+
+    <p class="mt-10 text-sm text-muted-foreground">Windows için çevrimdışı Opero masaüstü yazılımı ayrı bir üründür; onun metinleri için <a href="/products/opero/" class="text-primary underline">Opero</a> sayfasına bakın.</p>
+  </LegalPage>
+</Base>

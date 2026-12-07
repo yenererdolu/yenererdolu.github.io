@@ -1,4 +1,4 @@
-export type ProductSlug = "acikeczane" | "sinavkocu" | "lumnos" | "opero" | "evocafe";
+export type ProductSlug = "acikeczane" | "sinavkocu" | "lumnos" | "opero" | "opero-online" | "evocafe";
 
 export type ProductMeta = {
   slug: ProductSlug;
@@ -67,10 +67,7 @@ export const PRODUCTS: ProductMeta[] = [
     slug: "opero",
     iconUrl: "/images/products/opero.png",
     gradient: "bg-gradient-to-br from-indigo-200 via-sky-100 to-teal-100",
-    platform: "web",
-    webUrl: "https://operoonline.com/",
-    signupUrl: "https://operoonline.com/kayit",
-    screenshotOrientation: "landscape",
+    platform: "desktop",
     screenshots: [
       "/images/products/opero/screenshots/01.jpg",
       "/images/products/opero/screenshots/02.jpg",
@@ -79,6 +76,25 @@ export const PRODUCTS: ProductMeta[] = [
       "/images/products/opero/screenshots/05.jpg",
       "/images/products/opero/screenshots/06.jpg",
       "/images/products/opero/screenshots/07.jpg",
+      "/images/products/opero/screenshots/08.jpg",
+    ],
+  },
+  {
+    slug: "opero-online",
+    iconUrl: "/images/products/opero-online.png",
+    gradient: "bg-gradient-to-br from-teal-200 via-cyan-100 to-sky-100",
+    platform: "web",
+    webUrl: "https://operoonline.com/",
+    signupUrl: "https://operoonline.com/kayit",
+    screenshotOrientation: "landscape",
+    screenshots: [
+      "/images/products/opero-online/screenshots/01.jpg",
+      "/images/products/opero-online/screenshots/02.jpg",
+      "/images/products/opero-online/screenshots/03.jpg",
+      "/images/products/opero-online/screenshots/04.jpg",
+      "/images/products/opero-online/screenshots/05.jpg",
+      "/images/products/opero-online/screenshots/06.jpg",
+      "/images/products/opero-online/screenshots/07.jpg",
     ],
   },
   {
@@ -105,8 +121,10 @@ export const STORE_URLS: Record<ProductSlug, { ios?: string; android?: string }>
   lumnos: {
     android: "https://play.google.com/store/apps/details?id=com.bugalgo.lumnos",
   },
-  // Opero Online tarayıcıdan çalışan bir web uygulamasıdır (operoonline.com); mağaza linki yoktur.
+  // Opero bir Windows masaüstü uygulamasıdır; mağaza linki yoktur (demo/iletişim CTA kullanılır).
   opero: {},
+  // Opero Online tarayıcıdan çalışan bir web uygulamasıdır (operoonline.com); mağaza linki yoktur.
+  "opero-online": {},
   // EvoCafe bir Windows/macOS masaüstü POS uygulamasıdır; mağaza linki yoktur (demo/iletişim CTA kullanılır).
   evocafe: {},
 };

@@ -24,7 +24,8 @@
 | AçıkEczane | `acikeczane` | Sağlık | Mobil (iOS + Android) | App Store + Google Play | Türkiye | TR |
 | Sınav Koçu | `sinavkocu` | Eğitim | Mobil (iOS + Android) | App Store + Google Play | Türkiye | TR |
 | Lumnos | `lumnos` | Eğitim · Global | Mobil (yalnızca Android) | Google Play | Global | EN |
-| Opero Online | `opero` | İşletme · Web (SaaS) | Web / PWA (operoonline.com) | Mağaza yok (ücretsiz deneme + demo) | Türkiye (B2B) | TR |
+| Opero | `opero` | İşletme · Masaüstü | Windows masaüstü | Mağaza yok (demo/iletişim) | Türkiye (B2B) | TR |
+| Opero Online | `opero-online` | İşletme · Web (SaaS) | Web / PWA (operoonline.com) | Mağaza yok (ücretsiz deneme + demo) | Türkiye (B2B) | TR |
 | EvoCafe | `evocafe` | Restoran & Kafe · Masaüstü | Masaüstü POS (Win/macOS) | Mağaza yok (demo/iletişim) | Türkiye (B2B) | TR |
 
 > "Rakamlarla Bugalgo": 4+ yayında uygulama · E2E şifreleme · KVKK uyumlu · iOS + Android.

@@ -1,0 +1,99 @@
+---
+import Base from "@/layouts/Base.astro";
+import { LegalPage } from "@/components/site/LegalPage";
+import "@/styles.css";
+---
+
+<Base
+  title="Destek & SSS — Opero Online — Bugalgo"
+  description="Opero Online hakkında sık sorulan sorular: kurulum, cihazlar, deneme süresi, veri güvenliği, kullanıcılar, hatırlatmalar ve Opero masaüstü ile farkı."
+  ogTitle="Destek & SSS — Opero Online"
+  canonical="https://bugalgo.com/products/opero-online/support/"
+>
+  <LegalPage
+    client:load
+    title="Destek & SSS"
+    productName="Opero Online"
+    productIconUrl="/images/products/opero-online.png"
+    breadcrumbs={[
+      { label: "Bugalgo", href: "/" },
+      { label: "Ürünler", href: "/products/" },
+      { label: "Opero Online", href: "/products/opero-online/" },
+      { label: "Destek" },
+    ]}
+  >
+    <p class="text-muted-foreground mb-6">Opero Online'ı kullanmaya başlarken en çok sorulan sorular aşağıda. Cevabını bulamadığınız bir konu için <a href="mailto:destek@operoonline.com" class="text-primary underline">destek@operoonline.com</a> adresine yazabilir ya da <a href="/contact/" class="text-primary underline">iletişim sayfasından</a> demo talep edebilirsiniz.</p>
+
+    <h2 class="text-xl font-bold mt-8 mb-3">Başlarken</h2>
+    <div class="space-y-3">
+      <details class="rounded-xl border border-border p-4 open:shadow-soft">
+        <summary class="cursor-pointer font-medium text-foreground">Opero Online nedir, kimler için?</summary>
+        <p class="mt-3 text-sm text-muted-foreground">Opero Online; iş ve müşteri takibi, saha ziyaretleri, araç/filo yönetimi ve maliyet analizini tek yerde toplayan bulut tabanlı bir operasyon yazılımıdır. Teknik servis, bakım, montaj, küçük üretim ve araç filosu olan KOBİ'ler için tasarlandı. İş tiplerinizi ve formlardaki özel alanları kendi işinize göre tanımlayabilirsiniz.</p>
+      </details>
+
+      <details class="rounded-xl border border-border p-4 open:shadow-soft">
+        <summary class="cursor-pointer font-medium text-foreground">Kurulum gerekiyor mu? Hangi cihazlarda çalışır?</summary>
+        <p class="mt-3 text-sm text-muted-foreground">Kurulum gerekmez. Opero Online, güncel bir web tarayıcısı (Chrome, Edge, Safari, Firefox) olan her bilgisayar, tablet ve telefonda <a href="https://operoonline.com" class="text-primary underline" target="_blank" rel="noopener">operoonline.com</a> adresinden çalışır. Telefonda tarayıcı menüsünden <strong>"Ana ekrana ekle"</strong> diyerek uygulama gibi açabilirsiniz.</p>
+      </details>
+
+      <details class="rounded-xl border border-border p-4 open:shadow-soft">
+        <summary class="cursor-pointer font-medium text-foreground">İnternet bağlantısı gerekli mi?</summary>
+        <p class="mt-3 text-sm text-muted-foreground">Evet. Opero Online bir bulut uygulamasıdır; ekibinizin farklı cihazlardan aynı güncel veriyi görebilmesi için internet bağlantısı gerekir. Bir cihazda yapılan değişiklik diğer ekranlara anında yansır.</p>
+      </details>
+
+      <details class="rounded-xl border border-border p-4 open:shadow-soft">
+        <summary class="cursor-pointer font-medium text-foreground">Ücretsiz deneme nasıl işliyor?</summary>
+        <p class="mt-3 text-sm text-muted-foreground">Firmanız için hesap açtığınızda 14 gün boyunca tüm özellikleri ücretsiz kullanırsınız; kredi kartı istenmez. Deneme bittiğinde verileriniz silinmez; hesap yalnızca görüntüleme moduna geçer. Abonelik ve fiyatlandırma için <a href="/contact/" class="text-primary underline">bize yazın</a>.</p>
+      </details>
+
+      <details class="rounded-xl border border-border p-4 open:shadow-soft">
+        <summary class="cursor-pointer font-medium text-foreground">Kayıt sayfasında bekleme listesi görüyorum, neden?</summary>
+        <p class="mt-3 text-sm text-muted-foreground">Yeni firma kayıtlarını kademeli olarak açıyoruz. Bu dönemde kayıt sayfası sizi bekleme listesine alır; sıranız geldiğinde e-postayla haber veririz. Daha hızlı başlamak isterseniz <a href="/contact/" class="text-primary underline">demo talep edin</a>.</p>
+      </details>
+    </div>
+
+    <h2 class="text-xl font-bold mt-10 mb-3">Kullanım</h2>
+    <div class="space-y-3">
+      <details class="rounded-xl border border-border p-4 open:shadow-soft">
+        <summary class="cursor-pointer font-medium text-foreground">Ekibime nasıl kullanıcı eklerim?</summary>
+        <p class="mt-3 text-sm text-muted-foreground">Firma hesabını açan kişi <strong>yönetici</strong> olur. Yönetici, <strong>Kullanıcılar</strong> ekranından ya da bir personel kaydından "uygulama girişi ver" seçeneğiyle çalışanlarına hesap açar. <strong>Yönetici</strong> ayarları, kullanıcıları ve denetim kayıtlarını görür; <strong>kullanıcı</strong> yalnızca günlük operasyon ekranlarını kullanır.</p>
+      </details>
+
+      <details class="rounded-xl border border-border p-4 open:shadow-soft">
+        <summary class="cursor-pointer font-medium text-foreground">Hatırlatmalar nasıl gönderiliyor?</summary>
+        <p class="mt-3 text-sm text-muted-foreground">Yaklaşan terminler, ziyaretler, araç evrakları ve periyodik kontroller için her gün firmanızın seçtiği saatte hatırlatma üretilir. Hatırlatmalar uygulama içi bildirim olarak görünür ve e-postayla da gönderilebilir. Dilerseniz e-postaların kendi şirket adresinizden çıkması için kendi e-posta sunucu bilgilerinizi tanımlayabilirsiniz.</p>
+      </details>
+
+      <details class="rounded-xl border border-border p-4 open:shadow-soft">
+        <summary class="cursor-pointer font-medium text-foreground">Mevcut müşteri listemi aktarabilir miyim?</summary>
+        <p class="mt-3 text-sm text-muted-foreground">Evet. Müşterilerinizi CSV dosyasıyla toplu olarak içe aktarabilirsiniz; hatalı satırlar ayrıca listelenir. İş, müşteri ve araç listelerini ve raporları da CSV olarak indirebilirsiniz.</p>
+      </details>
+
+      <details class="rounded-xl border border-border p-4 open:shadow-soft">
+        <summary class="cursor-pointer font-medium text-foreground">Şifremi unuttum, ne yapmalıyım?</summary>
+        <p class="mt-3 text-sm text-muted-foreground">Giriş ekranındaki <strong>"Şifremi unuttum"</strong> bağlantısına tıklayın. E-posta adresinize gelen bağlantıyla yeni şifrenizi belirleyebilirsiniz.</p>
+      </details>
+    </div>
+
+    <h2 class="text-xl font-bold mt-10 mb-3">Veri ve Güvenlik</h2>
+    <div class="space-y-3">
+      <details class="rounded-xl border border-border p-4 open:shadow-soft">
+        <summary class="cursor-pointer font-medium text-foreground">Verilerim nerede saklanıyor? Başka firmalar görebilir mi?</summary>
+        <p class="mt-3 text-sm text-muted-foreground">Verileriniz Avrupa Birliği'ndeki (Frankfurt, Almanya) veri merkezinde saklanır. Her firmanın verisi veritabanı seviyesinde diğer firmalardan ayrılmıştır; yalnızca sizin firmanızın kullanıcıları kendi verinizi görebilir.</p>
+      </details>
+
+      <details class="rounded-xl border border-border p-4 open:shadow-soft">
+        <summary class="cursor-pointer font-medium text-foreground">KVKK kapsamında kişisel verileri silebilir miyim?</summary>
+        <p class="mt-3 text-sm text-muted-foreground">Evet. Yönetici, bir müşteri veya personelin kişisel verilerini anonimleştirebilir; iş geçmişiniz bozulmadan kişiyi tanımlayan bilgiler kaldırılır. Ayrıntılar için <a href="/products/opero-online/privacy/" class="text-primary underline">gizlilik sayfasına</a> bakın.</p>
+      </details>
+    </div>
+
+    <h2 class="text-xl font-bold mt-10 mb-3">Masaüstü (çevrimdışı) sürüm</h2>
+    <div class="space-y-3">
+      <details class="rounded-xl border border-border p-4 open:shadow-soft">
+        <summary class="cursor-pointer font-medium text-foreground">Opero masaüstü sürümünden farkı ne?</summary>
+        <p class="mt-3 text-sm text-muted-foreground"><a href="/products/opero/" class="text-primary underline">Opero</a>, verileri tek bir Windows bilgisayarda tutan çevrimdışı masaüstü yazılımıdır ve ayrı bir ürün olarak sunulmaya devam eder. Opero Online ise bulutta çalışır; ekibiniz farklı cihazlardan aynı veriye erişir. Masaüstü sürümden Opero Online'a geçmek isterseniz müşteri, araç ve açık iş kayıtlarınızın aktarımı için <a href="/contact/" class="text-primary underline">bizimle iletişime geçin</a>.</p>
+      </details>
+    </div>
+  </LegalPage>
+</Base>

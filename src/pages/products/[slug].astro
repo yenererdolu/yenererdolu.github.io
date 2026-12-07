@@ -6,7 +6,7 @@ import type { ProductSlug } from "@/lib/products";
 import "@/styles.css";
 
 export const getStaticPaths = (() => {
-  const slugs: ProductSlug[] = ["acikeczane", "sinavkocu", "lumnos", "opero", "evocafe"];
+  const slugs: ProductSlug[] = ["acikeczane", "sinavkocu", "lumnos", "opero", "opero-online", "evocafe"];
   return slugs.map((slug) => ({ params: { slug } }));
 }) satisfies GetStaticPaths;
 
@@ -16,7 +16,8 @@ const titles: Record<ProductSlug, string> = {
   acikeczane: "AçıkEczane — Bugalgo",
   sinavkocu: "Sınav Koçu — Bugalgo",
   lumnos: "Lumnos — Bugalgo",
-  opero: "Opero Online — KOBİ Operasyon Yazılımı — Bugalgo",
+  opero: "Opero — Bugalgo",
+  "opero-online": "Opero Online — KOBİ Operasyon Yazılımı — Bugalgo",
   evocafe: "EvoCafe — Bugalgo",
 };
 
@@ -24,7 +25,8 @@ const descriptions: Record<ProductSlug, string> = {
   acikeczane: "Nöbetçi eczane bilgilerine anında ulaşın, eczanelerle uçtan uca şifreli mesajlaşma ile güvenle iletişim kurun.",
   sinavkocu: "YKS, LGS, KPSS, ALES, DGS için akıllı pomodoro çalışma takibi. Ders bazlı istatistikler ve başarım sistemi.",
   lumnos: "Smart Pomodoro study tracker for exam candidates worldwide. Detailed statistics, study plans, and achievement system.",
-  opero: "KOBİ'ler için bulut tabanlı operasyon yazılımı: iş & müşteri takibi, saha ziyaretleri, araç/filo yönetimi ve maliyet analizi. Her cihazdan erişim, AB veri merkezi, 14 gün ücretsiz deneme.",
+  opero: "Kapı üretim firmaları için çevrimdışı, KVKK uyumlu masaüstü operasyon yazılımı: iş & müşteri takibi, araç yönetimi ve otomatik hatırlatmalar.",
+  "opero-online": "KOBİ'ler için bulut tabanlı operasyon yazılımı: iş & müşteri takibi, saha ziyaretleri, araç/filo yönetimi ve maliyet analizi. Her cihazdan erişim, AB veri merkezi, 14 gün ücretsiz deneme.",
   evocafe: "Kafe ve restoranlar için çevrimdışı masaüstü POS: masa planı, adisyon, hesap bölme, stok & reçete takibi, cari hesaplar ve Z-raporu.",
 };
 ---
