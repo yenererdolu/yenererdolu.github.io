@@ -13,7 +13,7 @@ import "@/styles.css";
   <LegalPage
     client:load
     title="Gizlilik ve KVKK Aydınlatma Metni"
-    date="Son güncelleme: 07.03.2026"
+    date="Son güncelleme: 05.12.2026 · Sürüm 2.1"
     productName="AçıkEczane"
     productIconUrl="/images/products/acikeczane.png"
     breadcrumbs={[
@@ -35,7 +35,8 @@ import "@/styles.css";
       <li>Firebase anonim kimlik (UID) — kullanıcıyı tanımlamak için otomatik oluşturulur</li>
       <li>Konum bilgisi — yalnızca yakın eczane araması için anlık olarak kullanılır, sunucuda kalıcı olarak saklanmaz</li>
       <li>Mesaj içerikleri — uçtan uca şifreleme ile korunur</li>
-      <li>Push bildirim token'i — bildirim göndermek amacıyla kullanılır</li>
+      <li>Push bildirim token'ı — bildirim göndermek amacıyla kullanılır</li>
+      <li>Cihaz reklam kimliği (iOS IDFA / Android Reklam Kimliği) — yalnızca kişiselleştirilmiş reklamlara izin vermeniz halinde, reklam gösterimi amacıyla Google AdMob tarafından işlenir</li>
     </ul>
 
     <p class="mt-4"><strong>b) Eczacı Kullanıcılar</strong></p>
@@ -56,7 +57,8 @@ import "@/styles.css";
       <li>Hasta ve eczaneler arasında mesajlaşma hizmetinin sağlanması</li>
       <li>Eczane sahiplik doğrulaması</li>
       <li>Premium abonelik ve ödeme işlemlerinin yönetimi</li>
-      <li>Bildirim göderimi</li>
+      <li>Bildirim gönderimi</li>
+      <li>Uygulamanın ücretsiz sunulabilmesi için reklam gösterimi (izin vermeniz halinde kişiselleştirilmiş reklam)</li>
       <li>Uygulamanın güvenliğinin sağlanması</li>
       <li>Kötüye kullanım ve dolandırıcılığın önlenmesi</li>
       <li>Yasal yükümlülüklerin yerine getirilmesi</li>
@@ -65,17 +67,17 @@ import "@/styles.css";
     <h2 class="text-xl font-bold mt-6 mb-2">4. Kişisel Verilerin İşlenmesinin Hukuki Sebepleri</h2>
     <p>Kişisel verileriniz KVKK'nin 5. ve 6. maddeleri kapsamında aşağıdaki hukuki sebeplere dayanılarak işlenmektedir:</p>
     <ul class="list-disc pl-6 space-y-1 mt-2">
-      <li><strong>Açık rıza (m.5/1, m.6/2)</strong> — Kullanıcılar tarafından paylaşabilecek sağlık içerikleri içeren mesajlaşma hizmetinin sunulması.</li>
+      <li><strong>Açık rıza (m.5/1, m.6/2)</strong> — Kullanıcılar tarafından paylaşılabilecek sağlık içerikleri içeren mesajlaşma hizmetinin sunulması; kişiselleştirilmiş reklam gösterimi amacıyla cihaz reklam kimliğinin işlenmesi ve Google AdMob'a aktarılması (isteğe bağlı; ayrıca alınır).</li>
       <li><strong>Sözleşmenin ifası (m.5/2-c)</strong> — Kullanıcı Sözleşmesi kapsamında platform hizmetlerinin sağlanması.</li>
       <li><strong>Meşru menfaat (m.5/2-f)</strong> — Platform güvenliğinin sağlanması ve kötüye kullanımın önlenmesi.</li>
-      <li><strong>Hukuki yükümlülük (m.5/2-c)</strong> — Yasal düzenlemelere uyum ve gerekli kayıtların tutulması.</li>
+      <li><strong>Hukuki yükümlülük (m.5/2-ç)</strong> — Yasal düzenlemelere uyum ve gerekli kayıtların tutulması.</li>
     </ul>
 
     <h2 class="text-xl font-bold mt-6 mb-2">5. Verilerin Paylaşıldığı Üçüncü Taraflar</h2>
     <p>Kişisel verileriniz KVKK'nin 8. ve 9. maddeleri kapsamında aşağıdaki hizmet sağlayıcılarla paylaşılabilir:</p>
     <ul class="list-disc pl-6 space-y-1 mt-2">
       <li><strong>Firebase / Google Cloud (ABD)</strong> — Kimlik doğrulama, veritabanı ve dosya depolama hizmetleri</li>
-      <li><strong>Google AdMob</strong> — Hasta kullanıcılara anonim reklam gösterimi için kullanılır. Kişiselleştirilmemiş reklamlar kullanılmaktadır.</li>
+      <li><strong>Google AdMob</strong> — Uygulama içinde reklam gösterimi için kullanılır. Varsayılan olarak kişiselleştirilmemiş reklamlar gösterilir. Yalnızca açıkça izin vermeniz halinde, cihaz reklam kimliğiniz ve uygulama kullanımına ilişkin teknik veriler, ilgi alanlarınıza uygun reklam gösterilmesi amacıyla Google ile paylaşılır. (<a href="https://policies.google.com/technologies/ads" class="text-primary underline" target="_blank" rel="noopener noreferrer">Google reklam politikaları</a>)</li>
       <li><strong>RevenueCat (ABD)</strong> — Eczacı kullanıcıların abonelik yönetimi için kullanılır.</li>
       <li><strong>Expo Push Notification Service</strong> — Push bildirimlerinin iletilmesi amacıyla kullanılır.</li>
       <li><strong>Yetkili kamu kurum ve kuruluşları</strong> — Yasal zorunluluk halinde</li>
@@ -91,7 +93,7 @@ import "@/styles.css";
       <li>Hasta konum bilgisi sunuculara iletilmez ve kalıcı olarak saklanmaz</li>
       <li>Reçete fotoğrafları gönderilmeden önce cihaz üzerinde OCR ile taranır ve kişisel bilgiler otomatik olarak anonimleştirilir</li>
       <li>Tüm veri iletişimi HTTPS/TLS protokolü ile şifrelenir</li>
-      <li>Reklam gösteriminde kişiselleştirilmemiş reklamlar kullanılır</li>
+      <li>Reklam gösteriminde varsayılan olarak kişiselleştirilmemiş reklamlar kullanılır; kişiselleştirilmiş reklamlar yalnızca açık rızanız ile gösterilir. Mesaj içerikleri, reçete görüntüleri, konum bilgisi ve sağlık verileri hiçbir koşulda reklam amacıyla kullanılmaz ve reklam ağlarıyla paylaşılmaz.</li>
     </ul>
 
     <h2 class="text-xl font-bold mt-6 mb-2">7. Veri Güvenliği Önlemleri</h2>
@@ -116,7 +118,9 @@ import "@/styles.css";
     <p>Uygulama 18 yaşının altındaki bireylere yönelik değildir. Bilerek 18 yaş altı kullanıcılardan kişisel veri toplanmaz.</p>
 
     <h2 class="text-xl font-bold mt-6 mb-2">10. Çerezler ve İzleme Teknolojileri</h2>
-    <p>Mobil uygulama doğrudan çerez kullanmaz. Ancak Google AdMob gibi üçüncü taraf hizmetler reklam performansını ölçmek amacıyla anonim tanımlayıcılar kullanabilir.</p>
+    <p>Mobil uygulama doğrudan çerez kullanmaz. Google AdMob, reklam gösterimi ve reklam performansının ölçülmesi amacıyla cihaz tanımlayıcıları kullanabilir.</p>
+    <p class="mt-2"><strong>Kişiselleştirilmiş reklam tercihi:</strong> Uygulamayı ilk açtığınızda kişiselleştirilmiş reklamlara izin verip vermeyeceğiniz sorulur. Bu izin isteğe bağlıdır; izin vermemeniz uygulamanın hiçbir özelliğini kısıtlamaz. Tercihinizi istediğiniz zaman Ayarlar ekranından değiştirebilir veya geri alabilirsiniz. iOS cihazlarda ayrıca Apple'ın "Uygulama Takip Şeffaflığı" izni istenir; bu izni cihazınızın Ayarlar &gt; Gizlilik ve Güvenlik &gt; Takip bölümünden de yönetebilirsiniz. Android cihazlarda reklam kimliğinizi cihaz ayarlarından sıfırlayabilir veya silebilirsiniz.</p>
+    <p class="mt-2">Avrupa Ekonomik Alanı'ndan (AEA) kullananlar için Google'ın onay yönetim formu gösterilir ve tercihler bu form üzerinden yönetilir.</p>
 
     <h2 class="text-xl font-bold mt-6 mb-2">11. Kullanıcı Hakları (KVKK Madde 11)</h2>
     <p>KVKK'nin 11. maddesi uyarınca veri sahipleri aşağıdaki haklara sahiptir:</p>
