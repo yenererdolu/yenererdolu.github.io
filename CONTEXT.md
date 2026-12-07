@@ -24,7 +24,7 @@
 | AçıkEczane | `acikeczane` | Sağlık | Mobil (iOS + Android) | App Store + Google Play | Türkiye | TR |
 | Sınav Koçu | `sinavkocu` | Eğitim | Mobil (iOS + Android) | App Store + Google Play | Türkiye | TR |
 | Lumnos | `lumnos` | Eğitim · Global | Mobil (yalnızca Android) | Google Play | Global | EN |
-| Opero | `opero` | İşletme · Masaüstü | Windows masaüstü | Mağaza yok (demo/iletişim) | Türkiye (B2B) | TR |
+| Opero Online | `opero` | İşletme · Web (SaaS) | Web / PWA (operoonline.com) | Mağaza yok (ücretsiz deneme + demo) | Türkiye (B2B) | TR |
 | EvoCafe | `evocafe` | Restoran & Kafe · Masaüstü | Masaüstü POS (Win/macOS) | Mağaza yok (demo/iletişim) | Türkiye (B2B) | TR |
 
 > "Rakamlarla Bugalgo": 4+ yayında uygulama · E2E şifreleme · KVKK uyumlu · iOS + Android.
@@ -33,7 +33,7 @@
 
 - **Genel / iş birliği:** https://bugalgo.com/contact/ (site üzerinden form — Web3Forms ile gönderilir, mesajlar `erdolu.yener@gmail.com` adresine düşer; bkz. [src/lib/contact.ts](src/lib/contact.ts) ve [src/components/site/ContactPage.tsx](src/components/site/ContactPage.tsx)).
 - **Lumnos:** info@lumnos.app
-- **Opero / EvoCafe (B2B demo/fiyat):** https://bugalgo.com/contact/
+- **Opero / EvoCafe (B2B demo/fiyat):** https://bugalgo.com/contact/ · Opero Online kayıt: https://operoonline.com/kayit
 - Not: kod tabanında `SUPPORT_EMAIL` `null` (sitede herkese açık e-posta kartı gösterilmez); iletişim formu bundan bağımsız, Web3Forms access key üzerinden çalışır.
 
 ## Teknik (site)

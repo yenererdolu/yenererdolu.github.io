@@ -5,46 +5,59 @@ import "@/styles.css";
 ---
 
 <Base
-  title="Gizlilik Politikası — Opero — Bugalgo"
-  description="Opero Gizlilik ve KVKK Aydınlatma Metni. Verilerinizin yalnızca cihazınızda nasıl korunduğunu öğrenin."
-  ogTitle="Gizlilik Politikası — Opero"
+  title="Gizlilik & KVKK — Opero Online — Bugalgo"
+  description="Opero Online'da verilerinizin nerede ve nasıl saklandığına dair özet: AB (Frankfurt) veri merkezi, firma bazlı veri ayrımı, KVKK hakları. Bağlayıcı aydınlatma metni operoonline.com'dadır."
+  ogTitle="Gizlilik & KVKK — Opero Online"
   canonical="https://bugalgo.com/products/opero/privacy/"
 >
   <LegalPage
     client:load
-    title="Gizlilik ve KVKK Aydınlatma Metni"
-    date="Son güncelleme: 28.06.2026"
-    productName="Opero"
+    title="Gizlilik ve KVKK"
+    date="Son güncelleme: 07.12.2026"
+    productName="Opero Online"
     productIconUrl="/images/products/opero.png"
     breadcrumbs={[
       { label: "Bugalgo", href: "/" },
       { label: "Ürünler", href: "/products/" },
-      { label: "Opero", href: "/products/opero/" },
+      { label: "Opero Online", href: "/products/opero/" },
       { label: "Gizlilik" },
     ]}
   >
-    <p>Opero ("Uygulama"), kapı üretim firmaları için geliştirilmiş çevrimdışı bir masaüstü operasyon yazılımıdır. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında verilerinizin nasıl işlendiğini açıklar.</p>
+    <div class="rounded-xl border border-border bg-card/60 p-4 text-sm">
+      Bu sayfa bir özettir. Opero Online için bağlayıcı metin, uygulamanın kendi sitesinde yayımlanan
+      <a href="https://operoonline.com/kvkk-aydinlatma" class="text-primary underline" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'dir.
+      İkisi arasında fark olursa o metin esas alınır.
+    </div>
 
-    <h2 class="text-xl font-bold mt-6 mb-2">1. Temel İlke — Veriler Cihazınızda Kalır</h2>
-    <p>Opero tamamen çevrimdışı çalışır. Müşteri, iş, araç ve personel kayıtları dahil tüm veriler yalnızca uygulamanın kurulu olduğu bilgisayarda yerel bir veritabanında (SQLite) ve yerel dosya sisteminde saklanır. Bugalgo bu verilere erişemez; veriler buluta veya herhangi bir sunucuya aktarılmaz.</p>
+    <h2 class="text-xl font-bold mt-6 mb-2">1. Kimin verisi, kim sorumlu?</h2>
+    <p>Opero Online'ı kullanan firma, uygulamaya girdiği kendi müşterilerinin, personelinin ve araçlarının verileri için 6698 sayılı KVKK kapsamında <strong>veri sorumlusudur</strong>. Opero Online bu verileri firmanın talimatıyla, hizmeti sunmak amacıyla işler. Uygulamaya giriş yapan kullanıcıların hesap bilgileri (ad, e-posta, rol) ise hizmetin sağlanması için işlenir.</p>
 
-    <h2 class="text-xl font-bold mt-6 mb-2">2. İşlenen Veriler</h2>
-    <p>Uygulamayı kullanan kurumun girdiği ölçüde aşağıdaki veriler cihazda işlenebilir:</p>
+    <h2 class="text-xl font-bold mt-6 mb-2">2. Veriler nerede saklanır?</h2>
+    <p>Tüm uygulama verileri ve yüklenen dosyalar Avrupa Birliği'nde, <strong>Frankfurt (Almanya)</strong> veri merkezinde saklanır. Her firmanın verisi veritabanı seviyesindeki erişim kurallarıyla diğer firmalardan ayrılmıştır; bir firmanın kullanıcıları başka bir firmanın verisini göremez. Fotoğraf ve belgeler herkese açık olmayan bir depoda tutulur ve yalnızca kısa süreli, imzalı bağlantılarla görüntülenir.</p>
+
+    <h2 class="text-xl font-bold mt-6 mb-2">3. İşlenen veriler</h2>
     <ul class="list-disc pl-6 space-y-1 mt-2">
-      <li><strong>Müşteri bilgileri</strong> — ad, telefon, adres gibi iletişim verileri</li>
-      <li><strong>İş & ziyaret kayıtları</strong> — iş emirleri, durumlar, notlar ve fotoğraflar</li>
+      <li><strong>Kullanıcı hesabı</strong> — ad, e-posta, rol ve giriş kayıtları</li>
+      <li><strong>Müşteri bilgileri</strong> — ad/unvan, telefon, e-posta, adres</li>
+      <li><strong>İş ve ziyaret kayıtları</strong> — açıklamalar, notlar, fotoğraflar, durum geçmişi</li>
       <li><strong>Araç verileri</strong> — plaka, evrak, masraf ve periyodik kontrol bilgileri</li>
-      <li><strong>Personel ve kullanıcı hesapları</strong> — ad, rol ve giriş bilgileri</li>
+      <li><strong>Personel bilgileri</strong> — ad, görev ve iletişim bilgileri</li>
     </ul>
-    <p class="mt-2">Bu veriler, kurumun operasyonlarını yürütmesi amacıyla yalnızca yerelde tutulur. Kişisel verilere ilişkin değişiklikler için tutulan denetim (audit) kayıtlarında verilerin içeriği değil, yalnızca hangi alanın değiştiği saklanır; KVKK uyarınca PII değerleri anonimleştirilebilir.</p>
+    <p class="mt-2">Denetim kayıtlarında kişisel verinin kendisi değil, yalnızca hangi alanın kim tarafından ve ne zaman değiştirildiği tutulur.</p>
 
-    <h2 class="text-xl font-bold mt-6 mb-2">3. Bildirim Kanalları</h2>
-    <p>Hatırlatmalar varsayılan olarak uygulama içinde gösterilir. Kurum e-posta, WhatsApp (resmi Cloud API) veya SMS kanallarını yapılandırırsa, ilgili mesaj ve alıcı iletişim bilgisi yalnızca seçilen sağlayıcıya gönderilir. API anahtarları işletim sisteminin güvenli kasasında (Windows DPAPI / safeStorage) şifreli saklanır.</p>
+    <h2 class="text-xl font-bold mt-6 mb-2">4. Bildirimler ve e-posta</h2>
+    <p>Hatırlatmalar uygulama içinde gösterilir ve e-postayla gönderilebilir. E-posta gönderimi için alıcı adresi ve mesaj içeriği yalnızca e-posta hizmet sağlayıcısına iletilir. Firma kendi e-posta sunucusunu tanımlarsa e-postalar o sunucu üzerinden gönderilir; bu bilgiler şifreli olarak saklanır ve uygulama arayüzünde düz metin olarak gösterilmez.</p>
 
-    <h2 class="text-xl font-bold mt-6 mb-2">4. Yedekleme</h2>
-    <p>Yedekler kullanıcının seçtiği konuma (yerel disk veya OneDrive/Drive gibi bir klasör) yazılır. Yedeklerin saklanması ve korunması, yedeği oluşturan kurumun sorumluluğundadır.</p>
+    <h2 class="text-xl font-bold mt-6 mb-2">5. Çerezler ve analitik</h2>
+    <p>Oturumun açık kalması için zorunlu çerezler kullanılır. Kullanım istatistikleri (Google Analytics) yalnızca açık onay verirseniz devreye girer; onay vermezseniz analitik betiği hiç yüklenmez. Tercihinizi istediğiniz zaman değiştirebilirsiniz.</p>
 
-    <h2 class="text-xl font-bold mt-6 mb-2">5. Veri Sorumlusu ve Haklar</h2>
-    <p>Veriler kurumun kendi cihazında tutulduğundan, KVKK kapsamında veri sorumlusu uygulamayı kullanan kurumdur. Yazılımla ilgili sorularınız için <a href="/products/opero/support/" class="text-primary underline">destek sayfasını</a> kullanabilirsiniz.</p>
+    <h2 class="text-xl font-bold mt-6 mb-2">6. Silme ve anonimleştirme</h2>
+    <p>Firma yöneticisi, bir müşteri veya personelin kişisel verilerini uygulama içinden anonimleştirebilir; iş geçmişi korunurken kişiyi tanımlayan bilgiler kaldırılır. Kullanıcı hesapları da silinebilir. Saklama süresi dolan kayıtlar firmanın belirlediği süreye göre otomatik olarak anonimleştirilir.</p>
+
+    <h2 class="text-xl font-bold mt-6 mb-2">7. Haklarınız ve başvuru</h2>
+    <p>KVKK'nın 11. maddesindeki haklarınızı kullanmak için önce verinizi işleyen firmaya başvurmanız gerekir. Hizmete ilişkin sorular için <a href="mailto:destek@operoonline.com" class="text-primary underline">destek@operoonline.com</a> adresine yazabilirsiniz. Ayrıntılı bilgi: <a href="https://operoonline.com/kvkk-aydinlatma" class="text-primary underline" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>.</p>
+
+    <h2 class="text-xl font-bold mt-10 mb-2">Ek: Opero masaüstü (çevrimdışı) sürüm</h2>
+    <p>Windows için çevrimdışı Opero masaüstü sürümünde tüm veriler yalnızca uygulamanın kurulu olduğu bilgisayarda, yerel bir veritabanında ve yerel dosya sisteminde saklanır; buluta veya bir sunucuya aktarılmaz ve Bugalgo bu verilere erişemez. Veri sorumlusu uygulamayı kullanan kurumdur. Kurum e-posta, WhatsApp veya SMS kanallarını yapılandırırsa ilgili mesaj ve alıcı iletişim bilgisi yalnızca seçilen sağlayıcıya gönderilir; API anahtarları işletim sisteminin güvenli kasasında şifreli saklanır. Yedekler kullanıcının seçtiği konuma yazılır ve korunmaları kurumun sorumluluğundadır.</p>
   </LegalPage>
 </Base>

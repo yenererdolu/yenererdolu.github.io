@@ -1,54 +1,55 @@
-# CONTEXT.md — Opero
+# CONTEXT.md — Opero Online
 
 > Ürün bağlam dosyası. Şirket geneli için kök [CONTEXT.md](../../CONTEXT.md).
 
 ## Özet
 
-Opero, **kapı üretim firmaları** için tasarlanmış, tamamen **çevrimdışı** çalışan masaüstü operasyon yazılımıdır. İş & müşteri takibi, saha ziyaretleri, araç yönetimi ve otomatik hatırlatmaları tek bir yerde toplar. Veriler cihazda kalır; rol bazlı erişim ve KVKK uyumlu altyapı sunar.
+Opero Online, KOBİ'ler için **bulut tabanlı (SaaS)** operasyon yazılımıdır: iş & müşteri takibi, saha ziyaretleri,
+araç/filo yönetimi ve maliyet analizi tek yerde. Tarayıcıdan çalışır (bilgisayar, tablet, telefon; PWA olarak ana
+ekrana eklenebilir), çok kullanıcılıdır, değişiklikler tüm cihazlara anında yansır.
 
-- **Slug:** `opero`
-- **Kategori:** İşletme · Masaüstü (Business · Desktop) — B2B
-- **Etiket:** İşletme · Masaüstü
+- **Slug:** `opero` (URL'ler korunuyor: `/products/opero/…`)
+- **Ürün sitesi:** https://operoonline.com · kayıt: https://operoonline.com/kayit
+- **Kategori / etiket:** İşletme · Web (SaaS) — B2B
 - **Birincil pazar / dil:** Türkiye / TR
-- **Konumlandırma:** Kuruma özel, çevrimdışı, KVKK uyumlu operasyon yönetimi.
+- **Konumlandırma:** "Excel'den fazlası, ERP'den yalını" — yatay KOBİ ürünü (2026-07-23 pivotu; kapı üretimi yalnız köken).
 
 ## Platform & dağıtım
 
-- **Platform:** **Windows masaüstü uygulaması**
-- **Mağaza linki yok** — `STORE_URLS.opero = {}`. Dağıtım talep odaklıdır.
-- **CTA:** mağaza rozeti yerine **"Demo & Bilgi Al"** / iletişim (kod tarafında `platform: "desktop"`).
+- `platform: "web"` → ana CTA **"14 Gün Ücretsiz Deneyin"** (operoonline.com/kayit), ikincil **"Demo & Bilgi Al"** (/contact/).
+- Mağaza linki yok (`STORE_URLS.opero = {}`).
+- Yeni kayıtlar şu an kademeli açılıyor; kayıt kapalıyken /kayit bekleme listesi formu gösterir.
+- Fiyatlar henüz kilitlenmedi → sitede **fiyat rakamı yazılmaz**.
 
 ## Hedef kitle
 
-- Kapı üretim firmaları (KOBİ/kurumsal saha operasyonu olan işletmeler).
-- Karar verici: işletme sahibi / operasyon yöneticisi (rol bazlı: yönetici / kullanıcı).
+Teknik servis & bakım · klima/asansör/tesisat · montaj ekipleri · küçük üretim atölyeleri · araç filosu olan işletmeler.
+Karar verici: işletme sahibi / operasyon yöneticisi.
 
-## Değer önerisi / öne çıkan özellikler
+## Modüller / öne çıkanlar
 
-- İş & müşteri takibi — durum hattı, termin ve gecikme uyarıları
-- Saha ziyaret planlama ve tek tıkla iş emri PDF çıktısı
-- Araç yönetimi: evrak, masraf ve periyodik kontroller (muayene, sigorta, MTV)
-- Otomatik hatırlatmalar — e-posta, WhatsApp (resmi Cloud API) ve SMS
-- Rol bazlı giriş (yönetici / kullanıcı) ve denetim kayıtları
-- Çevrimdışı çalışma, yerel veri ve zaman damgalı yedekleme
-- KVKK uyumlu — veriler cihazda kalır
+- İş & Müşteri: durum hattı, öncelik/termin, atama, not/foto, ziyaret planlama, tekrar eden işler, iş emri yazdırma
+- Araç/Filo: muayene, sigorta, kasko, MTV, emisyon; masraf ve km; süresi yaklaşan evrak uyarıları
+- Maliyet: maliyet kalemi kataloğu, ürün şablonları (reçete), işe göre maliyet, toplu zam
+- Uygulama içi + e-posta hatırlatmaları (firmanın seçtiği saatte); özel alanlar ve iş tipleri
+- Roller (yönetici/kullanıcı), denetim kayıtları, KVKK anonimleştirme, AB (Frankfurt) veri merkezi
+- ⚠️ WhatsApp/SMS henüz canlı değil — sitede vaat edilmez.
 
-## Uyumluluk & gizlilik
+## Yasal
 
-- KVKK uyumlu; veriler cihazda yerel saklanır, sunucuya gönderilmez.
-- İletişim bilgileri yalnızca kullanıcının seçtiği hatırlatma sağlayıcısına iletilir.
+- Bağlayıcı metinler operoonline.com'da: `/kvkk-aydinlatma`, `/kullanim-kosullari` (hukukçu onayı bekleyen taslaklar).
+- bugalgo.com'daki privacy/terms sayfaları **özet** + bu metinlere link; altında eski masaüstü sürüm için ek bölüm var.
+- Destek e-postası: destek@operoonline.com
 
-## Pazarlama / satış notları
+## Masaüstü (çevrimdışı) sürüm
 
-- **UA mantığı uygulanmaz** (mağaza yok, App campaign yok). Bu **B2B talep yaratma** ürünüdür.
-- Uygun kanallar: arama (brand + sektörel B2B anahtar kelimeler), sektör fuarları/dizinleri, doğrudan satış, demo talebi formu.
-- Mesaj: "çevrimdışı + KVKK + kuruma özel + kapı üretimi sektörüne odaklı".
-- Dönüşüm hedefi: **demo/fiyat talebi** (https://bugalgo.com/contact/).
+Windows için çevrimdışı Opero masaüstü sürümü donduruldu (yalnız hata düzeltmesi). Yeni özellikler online'a gelir.
+Geçişte müşteri + araç + açık iş + medya taşınır.
 
-## İletişim
+## Görseller
 
-- Demo / kurulum / fiyatlandırma: https://bugalgo.com/contact/
-- Destek/SSS: https://bugalgo.com/products/opero/support/
+`public/images/products/opero/screenshots/01-07.jpg` — kurgusal demo firması ("Atlas") ile alınmış masaüstü ekran
+görüntüleri (1600px). Kaynak: opero_online repo `marketing-assets/screenshots/2026-11-23-sonra/desktop/`.
 
 ## Canlı URL'ler
 

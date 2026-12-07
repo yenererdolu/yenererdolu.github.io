@@ -1,4 +1,4 @@
-import { Check, ArrowLeft, LifeBuoy, Shield, FileText, UserX, ArrowRight, Monitor } from "lucide-react";
+import { Check, ArrowLeft, LifeBuoy, Shield, FileText, UserX, ArrowRight, Monitor, Globe, ExternalLink } from "lucide-react";
 import { useT } from "@/i18n/LanguageProvider";
 import { getProductMeta, PRODUCTS, type ProductSlug } from "@/lib/products";
 import { StoreBadges } from "@/components/site/StoreBadges";
@@ -16,6 +16,9 @@ function ProductDetailContent({ slug }: Props) {
   const meta = getProductMeta(slug)!;
   const data = t.products[slug as ProductSlug];
   const others = PRODUCTS.filter((p) => p.slug !== slug);
+  // Opsiyonel zengin içerik (şimdilik yalnız Opero): modül kartları ve hedef sektörler.
+  const modules = "modules" in data ? data.modules : undefined;
+  const audiences = "audiences" in data ? data.audiences : undefined;
 
   return (
     <div className="px-4 py-12 sm:py-20">
@@ -50,7 +53,45 @@ function ProductDetailContent({ slug }: Props) {
               {data.long}
             </p>
             <div className="mt-8">
-              {meta.platform === "desktop" ? (
+              {meta.platform === "web" ? (
+                <div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href={meta.signupUrl ?? meta.webUrl}
+                      target="_blank"
+                      rel="noopener"
+                      className="group inline-flex items-center gap-2 rounded-xl bg-gradient-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-elegant transition-transform hover:-translate-y-0.5"
+                    >
+                      {t.common.tryFree}
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    </a>
+                    <a
+                      href="/contact/"
+                      className="inline-flex items-center gap-2 rounded-xl border border-border bg-card/80 px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-card"
+                    >
+                      {t.common.requestDemo}
+                    </a>
+                  </div>
+                  <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Globe className="h-4 w-4 text-foreground" aria-hidden />
+                      {t.common.webApp}
+                    </span>
+                    {meta.webUrl && (
+                      <a
+                        href={meta.webUrl}
+                        target="_blank"
+                        rel="noopener"
+                        className="inline-flex items-center gap-1 underline-offset-4 hover:text-foreground hover:underline"
+                      >
+                        {meta.webUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                      </a>
+                    )}
+                  </div>
+                  <p className="mt-2 text-xs text-muted-foreground">{t.common.trialNote}</p>
+                </div>
+              ) : meta.platform === "desktop" ? (
                 <div className="flex flex-wrap items-center gap-3">
                   <a
                     href="/contact/"
@@ -84,9 +125,43 @@ function ProductDetailContent({ slug }: Props) {
           </div>
         </div>
 
+        {modules && modules.length > 0 && (
+          <div className="mt-20">
+            <h2 className="text-2xl font-bold tracking-tight text-foreground">
+              {t.common.modules}
+            </h2>
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {modules.map((m) => (
+                <div key={m.title} className="glass-panel rounded-2xl p-6 shadow-soft">
+                  <h3 className="text-lg font-semibold text-foreground">{m.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{m.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {audiences && audiences.length > 0 && (
+          <div className="mt-20">
+            <h2 className="text-2xl font-bold tracking-tight text-foreground">
+              {t.common.whoIsItFor}
+            </h2>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {audiences.map((a) => (
+                <span
+                  key={a}
+                  className="inline-flex items-center rounded-full border border-border bg-card/70 px-4 py-2 text-sm text-foreground backdrop-blur"
+                >
+                  {a}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div className="mt-20">
           <h2 className="text-2xl font-bold tracking-tight text-foreground">
-            {t.values.title}
+            {modules ? t.common.highlights : t.values.title}
           </h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {data.features.map((f) => (
@@ -136,6 +211,7 @@ function ProductDetailContent({ slug }: Props) {
               screenshots={meta.screenshots}
               productName={data.name}
               gradient={meta.gradient}
+              orientation={meta.screenshotOrientation}
             />
           </div>
         )}

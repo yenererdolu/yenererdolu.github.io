@@ -4,8 +4,16 @@ export type ProductMeta = {
   slug: ProductSlug;
   iconUrl: string;
   gradient: string;
-  /** "mobile" (App Store / Google Play) varsayılan; "desktop" → mağaza yerine demo/iletişim CTA. */
-  platform?: "mobile" | "desktop";
+  /**
+   * "mobile" (App Store / Google Play) varsayılan; "desktop" → mağaza yerine demo/iletişim CTA;
+   * "web" → tarayıcıdan çalışan SaaS: `signupUrl` ana CTA, demo/iletişim ikincil CTA.
+   */
+  platform?: "mobile" | "desktop" | "web";
+  /** platform "web" için: ürünün kendi sitesi ve kayıt/deneme adresi. */
+  webUrl?: string;
+  signupUrl?: string;
+  /** Ekran görüntüleri yatay (masaüstü) ise galeride daha geniş gösterilir. */
+  screenshotOrientation?: "portrait" | "landscape";
   screenshots?: string[];
   youtubeVideoId?: string;
   videoUrl?: string;
@@ -59,7 +67,10 @@ export const PRODUCTS: ProductMeta[] = [
     slug: "opero",
     iconUrl: "/images/products/opero.png",
     gradient: "bg-gradient-to-br from-indigo-200 via-sky-100 to-teal-100",
-    platform: "desktop",
+    platform: "web",
+    webUrl: "https://operoonline.com/",
+    signupUrl: "https://operoonline.com/kayit",
+    screenshotOrientation: "landscape",
     screenshots: [
       "/images/products/opero/screenshots/01.jpg",
       "/images/products/opero/screenshots/02.jpg",
@@ -68,7 +79,6 @@ export const PRODUCTS: ProductMeta[] = [
       "/images/products/opero/screenshots/05.jpg",
       "/images/products/opero/screenshots/06.jpg",
       "/images/products/opero/screenshots/07.jpg",
-      "/images/products/opero/screenshots/08.jpg",
     ],
   },
   {
@@ -95,7 +105,7 @@ export const STORE_URLS: Record<ProductSlug, { ios?: string; android?: string }>
   lumnos: {
     android: "https://play.google.com/store/apps/details?id=com.bugalgo.lumnos",
   },
-  // Opero bir Windows masaüstü uygulamasıdır; mağaza linki yoktur (demo/iletişim CTA kullanılır).
+  // Opero Online tarayıcıdan çalışan bir web uygulamasıdır (operoonline.com); mağaza linki yoktur.
   opero: {},
   // EvoCafe bir Windows/macOS masaüstü POS uygulamasıdır; mağaza linki yoktur (demo/iletişim CTA kullanılır).
   evocafe: {},
