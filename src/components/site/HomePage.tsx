@@ -1,140 +1,66 @@
-import { ArrowRight, ShieldCheck, Lock, FileCheck2, Sparkles } from "lucide-react";
 import { useT } from "@/i18n/LanguageProvider";
-import { ProductCard } from "@/components/site/ProductCard";
-import { AnimatedStat } from "@/components/site/AnimatedStat";
-import { StoreBadges } from "@/components/site/StoreBadges";
-import { PRODUCTS } from "@/lib/products";
 import { AppShell } from "@/components/site/AppShell";
-
-
-const VALUE_ICONS = [ShieldCheck, Lock, FileCheck2, Sparkles];
+import { AppGrid } from "@/components/site/AppGrid";
+import { ValuesList } from "@/components/site/ValuesList";
+import { StoreBadges } from "@/components/site/StoreBadges";
 
 function HomeContent() {
   const t = useT();
 
   return (
-    <div>
-      <section className="relative px-4 pt-16 pb-20 sm:pt-24 sm:pb-28">
-        <div className="mx-auto max-w-4xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur animate-fade-up">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary" />
-            {t.hero.eyebrow}
-          </span>
-          <h1 className="mt-6 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-6xl animate-fade-up">
-            {t.hero.title}
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-balance text-lg leading-relaxed text-muted-foreground animate-fade-up [animation-delay:120ms]">
-            {t.hero.subtitle}
-          </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3 animate-fade-up [animation-delay:200ms]">
-            <a
-              href="/products/"
-              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-elegant transition-transform hover:-translate-y-0.5"
-            >
-              {t.common.exploreProducts}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </a>
-            <a
-              href="/contact/"
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-card/70 px-6 py-3 text-sm font-semibold text-foreground backdrop-blur transition-colors hover:bg-card"
-            >
-              {t.common.contactUs}
-            </a>
-          </div>
-        </div>
+    <>
+      <section className="px-6 pt-14 pb-14 text-center sm:pt-20">
+        <h1 className="mx-auto max-w-[22ch] text-[34px] font-extrabold leading-[1.05] tracking-[-0.03em] text-balance sm:text-5xl lg:text-[56px]">
+          {t.home.slogan}
+        </h1>
+        <p className="mx-auto mt-5 max-w-[44ch] text-lg text-muted-foreground sm:text-[19px]">{t.home.intro}</p>
       </section>
 
-      <section className="px-4 py-16">
-        <div className="mx-auto max-w-6xl">
-          <div className="mx-auto mb-12 max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              {t.products.title}
-            </h2>
-            <p className="mt-3 text-muted-foreground">{t.products.subtitle}</p>
-          </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {PRODUCTS.map((p) => {
-              const data = t.products[p.slug];
-              return (
-                <ProductCard
-                  key={p.slug}
-                  slug={p.slug}
-                  name={data.name}
-                  tag={data.tag}
-                  short={data.short}
-                  iconUrl={p.iconUrl}
-                  gradient={p.gradient}
-                />
-              );
-            })}
-          </div>
-        </div>
+      <section className="mx-auto max-w-[1120px] px-5 pb-24 sm:px-8" aria-label={t.products.title}>
+        <AppGrid />
       </section>
 
-      <section className="px-4 py-16">
-        <div className="mx-auto max-w-6xl">
-          <div className="mx-auto mb-12 max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              {t.values.title}
+      <section className="bg-card">
+        <div className="mx-auto grid max-w-[1120px] items-center gap-12 px-5 py-20 sm:px-8 md:grid-cols-[1fr_300px] md:gap-20">
+          <div>
+            <h2 className="max-w-[16ch] text-[30px] font-extrabold leading-[1.08] tracking-[-0.025em] sm:text-[44px]">
+              {t.home.spotTitle}
             </h2>
-            <p className="mt-3 text-muted-foreground">{t.values.subtitle}</p>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {t.values.items.map((item, i) => {
-              const Icon = VALUE_ICONS[i] ?? Sparkles;
-              return (
-                <div
-                  key={item.title}
-                  className="glass-panel rounded-2xl p-6 shadow-soft transition-transform hover:-translate-y-1"
-                >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-warm text-foreground shadow-soft">
-                    <Icon className="h-5 w-5 text-primary" aria-hidden />
-                  </div>
-                  <h3 className="mt-4 text-lg font-semibold text-foreground">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {item.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="px-4 py-16">
-        <div className="mx-auto max-w-6xl">
-          <div className="mx-auto mb-10 max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              {t.stats.title}
-            </h2>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {t.stats.items.map((s) => (
-              <AnimatedStat key={s.label} value={s.value} label={s.label} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="px-4 py-20">
-        <div className="mx-auto max-w-5xl">
-          <div className="glass-panel relative overflow-hidden rounded-3xl p-10 text-center shadow-elegant">
-            <div className="absolute inset-0 -z-10 bg-gradient-warm opacity-50" />
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              {t.cta.title}
-            </h2>
-            <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
-              {t.cta.subtitle}
-            </p>
-            <div className="mt-8 flex justify-center">
-              <StoreBadges />
+            <p className="mt-4 max-w-[46ch] text-lg text-muted-foreground">{t.home.spotText}</p>
+            <ul className="mt-5 list-disc space-y-1.5 pl-5 text-base">
+              {t.home.spotPoints.map((pt) => (
+                <li key={pt}>{pt}</li>
+              ))}
+            </ul>
+            <div className="mt-7 flex flex-wrap gap-2.5">
+              <StoreBadges slug="acikeczane" />
+              <a
+                href="/products/acikeczane/"
+                className="inline-block rounded-[10px] bg-background px-5 py-3 text-[15px] font-medium transition-colors hover:bg-muted"
+              >
+                {t.home.spotMore}
+              </a>
             </div>
           </div>
+          <img
+            src="/images/products/acikeczane/screenshots/01.jpeg"
+            alt={t.home.spotImageAlt}
+            width={300}
+            height={649}
+            loading="lazy"
+            className="mx-auto w-full max-w-[280px] rounded-[28px] md:max-w-none"
+          />
         </div>
       </section>
-    </div>
+
+      <section className="mx-auto max-w-[1120px] px-5 py-20 sm:px-8">
+        <h2 className="text-[28px] font-extrabold tracking-[-0.025em] sm:text-[38px]">{t.values.title}</h2>
+        <p className="mt-1.5 text-[17px] text-muted-foreground">{t.values.subtitle}</p>
+        <div className="mt-10">
+          <ValuesList />
+        </div>
+      </section>
+    </>
   );
 }
 

@@ -126,7 +126,7 @@ export function YoutubeVideo({ videoId, title }: Props) {
   return (
     <div
       ref={containerRef}
-      className="relative mx-auto aspect-video w-full max-w-3xl overflow-hidden rounded-2xl shadow-elegant"
+      className="relative mx-auto aspect-video w-full max-w-3xl overflow-hidden rounded-2xl"
     >
       {loaded ? (
         <>
@@ -146,7 +146,7 @@ export function YoutubeVideo({ videoId, title }: Props) {
               />
               <div className="absolute inset-0 bg-black/60" />
               <div className="relative flex flex-col items-center gap-3">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 shadow-elegant transition-transform group-hover:scale-110 sm:h-20 sm:w-20">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 transition-transform group-hover:scale-110 sm:h-20 sm:w-20">
                   <RotateCcw className="h-6 w-6 text-foreground sm:h-8 sm:w-8" />
                 </div>
                 <span className="text-sm font-medium text-white">{t.common.replay}</span>
@@ -170,7 +170,7 @@ export function YoutubeVideo({ videoId, title }: Props) {
           />
           <div className="absolute inset-0 bg-black/20 transition-colors group-hover:bg-black/30" />
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 shadow-elegant transition-transform group-hover:scale-110 sm:h-20 sm:w-20">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 transition-transform group-hover:scale-110 sm:h-20 sm:w-20">
               <Play className="ml-1 h-6 w-6 fill-foreground text-foreground sm:h-8 sm:w-8" />
             </div>
           </div>

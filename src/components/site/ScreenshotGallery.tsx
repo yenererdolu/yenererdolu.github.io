@@ -1,32 +1,32 @@
 type Props = {
   screenshots: string[];
   productName: string;
-  gradient: string;
   orientation?: "portrait" | "landscape";
 };
 
-export function ScreenshotGallery({ screenshots, productName, gradient, orientation = "portrait" }: Props) {
+/** Uygulamanın gerçek ekran görüntüleri, yana kaydırılabilir şerit. */
+export function ScreenshotGallery({ screenshots, productName, orientation = "portrait" }: Props) {
   if (!screenshots.length) return null;
+  const landscape = orientation === "landscape";
 
   return (
-    <div className={`relative overflow-hidden rounded-3xl shadow-elegant ${gradient}`}>
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.5),transparent_60%)]" />
-      <div className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth p-6 sm:p-8 scrollbar-none [&::-webkit-scrollbar]:hidden">
-        {screenshots.map((src, i) => (
-          <img
-            key={src}
-            src={src}
-            alt={`${productName} ekran görüntüsü ${i + 1}`}
-            loading={i === 0 ? "eager" : "lazy"}
-            decoding="async"
-            className={`h-auto flex-none snap-center rounded-2xl shadow-elegant ${
-              orientation === "landscape"
-                ? "w-[88%] sm:w-[75%] lg:w-[60%]"
-                : "w-[65%] sm:w-[42%] md:w-[30%] lg:w-[23%]"
-            }`}
-          />
-        ))}
-      </div>
+    <div
+      className="flex snap-x gap-5 overflow-x-auto px-5 pb-2 sm:px-8 [scrollbar-width:thin]"
+      tabIndex={0}
+      aria-label={productName}
+    >
+      {screenshots.map((src, i) => (
+        <img
+          key={src}
+          src={src}
+          alt={`${productName} ${i + 1}`}
+          loading={i < 3 ? "eager" : "lazy"}
+          decoding="async"
+          className={`flex-none snap-start rounded-[18px] bg-background object-cover ${
+            landscape ? "h-[260px] w-auto sm:h-[380px]" : "h-[420px] w-auto sm:h-[480px]"
+          }`}
+        />
+      ))}
     </div>
   );
 }

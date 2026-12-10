@@ -105,6 +105,11 @@ export const PRODUCTS: ProductMeta[] = [
   },
 ];
 
+/** İşletmelere yönelik (masaüstü / web) ürünler; geri kalanlar mobil uygulamalar. */
+export function isBusinessProduct(p: ProductMeta): boolean {
+  return p.platform === "desktop" || p.platform === "web";
+}
+
 export function getProductMeta(slug: string): ProductMeta | undefined {
   return PRODUCTS.find((p) => p.slug === slug);
 }

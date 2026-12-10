@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Mail, MapPin, Globe, Send } from "lucide-react";
 import { useT } from "@/i18n/LanguageProvider";
 import { AppShell } from "@/components/site/AppShell";
 import { SUPPORT_EMAIL, WEB3FORMS_ACCESS_KEY } from "@/lib/contact";
@@ -47,149 +46,55 @@ function ContactContent() {
   };
 
   return (
-    <div className="px-4 py-16 sm:py-24">
-      <div className="mx-auto max-w-5xl">
-        <div className="text-center">
-          <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-            {t.contact.title}
-          </h1>
-          <p className="mt-4 text-lg text-muted-foreground">{t.contact.subtitle}</p>
-        </div>
-
-        <div className="mt-12 grid gap-8 lg:grid-cols-5">
-          <form
-            onSubmit={handleSubmit}
-            className="glass-panel rounded-3xl p-6 shadow-soft sm:p-8 lg:col-span-3"
-          >
-            <div className="space-y-5">
-              <div>
-                <label
-                  htmlFor="name"
-                  className="mb-1.5 block text-sm font-medium text-foreground"
-                >
-                  {t.contact.name}
-                </label>
-                <input
-                  id="name"
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-xl border border-input bg-background/70 px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-ring focus:ring-2 focus:ring-ring/30"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="email"
-                  className="mb-1.5 block text-sm font-medium text-foreground"
-                >
-                  {t.contact.email}
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-input bg-background/70 px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-ring focus:ring-2 focus:ring-ring/30"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="message"
-                  className="mb-1.5 block text-sm font-medium text-foreground"
-                >
-                  {t.contact.message}
-                </label>
-                <textarea
-                  id="message"
-                  rows={5}
-                  required
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  className="w-full resize-y rounded-xl border border-input bg-background/70 px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-ring focus:ring-2 focus:ring-ring/30"
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={status === "sending"}
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-elegant transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
-              >
-                <Send className="h-4 w-4" />
-                {status === "sending" ? t.contact.sending : t.contact.send}
-              </button>
-              {status === "success" && (
-                <p role="status" className="text-sm font-medium text-emerald-600">
-                  {t.contact.success}
-                </p>
-              )}
-              {status === "error" && (
-                <p role="alert" className="text-sm font-medium text-red-600">
-                  {t.contact.error}
-                </p>
-              )}
-            </div>
-          </form>
-
-          <div className="space-y-4 lg:col-span-2">
+    <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+      <section className="grid gap-12 pt-14 pb-24 sm:pt-20 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+        <div>
+          <h1 className="text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">{t.contact.title}</h1>
+          <p className="mt-4 max-w-[36ch] text-lg text-muted-foreground">{t.contact.subtitle}</p>
+          <dl className="mt-10 space-y-5 text-base">
             {SUPPORT_EMAIL && (
-              <ContactInfoCard
-                Icon={Mail}
-                label={t.contact.emailLabel}
-                value={SUPPORT_EMAIL}
-                href={`mailto:${SUPPORT_EMAIL}`}
-              />
+              <div>
+                <dt className="text-sm text-muted-foreground">{t.contact.emailLabel}</dt>
+                <dd><a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium hover:underline">{SUPPORT_EMAIL}</a></dd>
+              </div>
             )}
-            <ContactInfoCard
-              Icon={MapPin}
-              label={t.contact.locationLabel}
-              value={t.contact.location}
-            />
-            <ContactInfoCard
-              Icon={Globe}
-              label={t.contact.webLabel}
-              value="bugalgo.com"
-              href="https://bugalgo.com"
-            />
-          </div>
+            <div>
+              <dt className="text-sm text-muted-foreground">{t.contact.locationLabel}</dt>
+              <dd className="font-medium">{t.contact.location}</dd>
+            </div>
+          </dl>
         </div>
-      </div>
-    </div>
-  );
-}
 
-function ContactInfoCard({
-  Icon,
-  label,
-  value,
-  href,
-}: {
-  Icon: typeof Mail;
-  label: string;
-  value: string;
-  href?: string;
-}) {
-  const Inner = (
-    <div className="glass-panel flex items-center gap-4 rounded-2xl p-5 shadow-soft transition-transform hover:-translate-y-0.5">
-      <div className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-gradient-warm">
-        <Icon className="h-5 w-5 text-primary" aria-hidden />
-      </div>
-      <div className="min-w-0">
-        <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-          {label}
-        </div>
-        <div className="truncate text-sm font-medium text-foreground">{value}</div>
-      </div>
+        <form onSubmit={handleSubmit} className="rounded-[20px] bg-card p-6 sm:p-9">
+          <div className="space-y-5">
+            <div>
+              <label htmlFor="name" className="mb-1.5 block text-[15px] font-medium">{t.contact.name}</label>
+              <input id="name" name="name" type="text" autoComplete="name" required value={name} onChange={(e) => setName(e.target.value)} className="w-full rounded-[10px] border border-input bg-white px-4 py-3 text-base text-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/25" />
+            </div>
+            <div>
+              <label htmlFor="email" className="mb-1.5 block text-[15px] font-medium">{t.contact.email}</label>
+              <input id="email" name="email" type="email" autoComplete="email" spellCheck={false} required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-[10px] border border-input bg-white px-4 py-3 text-base text-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/25" />
+            </div>
+            <div>
+              <label htmlFor="message" className="mb-1.5 block text-[15px] font-medium">{t.contact.message}</label>
+              <textarea id="message" name="message" rows={6} required value={message} onChange={(e) => setMessage(e.target.value)} className="w-full rounded-[10px] border border-input bg-white px-4 py-3 text-base text-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/25 resize-y" />
+            </div>
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className="w-full rounded-[10px] bg-foreground px-6 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-black disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {status === "sending" ? t.contact.sending : t.contact.send}
+            </button>
+            <div aria-live="polite">
+              {status === "success" && <p className="text-[15px] font-medium text-primary">{t.contact.success}</p>}
+              {status === "error" && <p className="text-[15px] font-medium text-destructive">{t.contact.error}</p>}
+            </div>
+          </div>
+        </form>
+      </section>
     </div>
   );
-  if (href) {
-    return (
-      <a href={href} className="block">
-        {Inner}
-      </a>
-    );
-  }
-  return Inner;
 }
 
 export function ContactPage() {

@@ -13,29 +13,29 @@ export const dictionaries = {
       exploreProducts: "Ürünleri Keşfet",
       contactUs: "İletişim",
       backHome: "Ana Sayfaya Dön",
-      otherProducts: "Diğer Ürünlerimiz",
-      legalAndSupport: "Yasal ve Destek",
+      otherProducts: "Diğer uygulamalarımız",
+      legalAndSupport: "Yasal ve destek",
       support: "Destek",
       privacyPolicy: "Gizlilik Politikası",
       termsOfUse: "Kullanım Sözleşmesi",
       deleteAccount: "Hesap Silme",
-      screenshots: "Uygulamadan Görünümler",
-      demoVideo: "Tanıtım Videosu",
+      screenshots: "Uygulamadan görünümler",
+      demoVideo: "Tanıtım videosu",
       replay: "Tekrar İzle",
       desktopApp: "Windows Masaüstü Uygulaması",
-      requestDemo: "Demo & Bilgi Al",
-      tryFree: "14 Gün Ücretsiz Deneyin",
+      requestDemo: "Demo isteyin",
+      tryFree: "14 gün ücretsiz deneyin",
       webApp: "Web · Masaüstü · Mobil — tarayıcıdan çalışır",
       trialNote: "Kredi kartı gerekmez. Kurulum yok; hesabınızı açıp hemen başlayın.",
       modules: "Modüller",
-      highlights: "Öne Çıkan Özellikler",
-      whoIsItFor: "Kimler İçin?",
+      highlights: "Öne çıkan özellikler",
+      whoIsItFor: "Kimler için?",
     },
     hero: {
       eyebrow: "Teknoloji · Mobil & Web Uygulamaları",
       title: "Günlük hayatı kolaylaştıran modern uygulamalar",
       subtitle:
-        "Bugalgo, gizliliği ön planda tutan, kullanıcı odaklı mobil ve web uygulamaları geliştirir. Ürünlerimiz App Store ve Google Play'de milyonlarca kullanıcıyla buluşuyor.",
+        "Bugalgo, gizliliği ön planda tutan, kullanıcı odaklı mobil ve web uygulamaları geliştirir. Ürünlerimiz App Store, Google Play ve web üzerinden kullanıcılarıyla buluşuyor.",
     },
     products: {
       title: "Ürünlerimiz",
@@ -71,7 +71,7 @@ export const dictionaries = {
       },
       lumnos: {
         name: "Lumnos",
-        tag: "Education · Global",
+        tag: "Eğitim · Global",
         short:
           "Smart Pomodoro study tracker for exam candidates worldwide. Detailed statistics, study plans, achievement system, and 25 color themes.",
         long: "Lumnos, dünya genelindeki öğrenciler için akıllı pomodoro tabanlı çalışma takip uygulamasıdır. 25 renk teması, detaylı istatistikler ve başarım sistemi ile çalışmanızı keyifli hale getirir.",
@@ -158,22 +158,22 @@ export const dictionaries = {
     },
     values: {
       title: "Değerlerimiz",
-      subtitle: "Her ürünümüzün arkasındaki temel ilkeler.",
+      subtitle: "Her uygulamamızın arkasındaki ilkeler.",
       items: [
         {
-          title: "Gizlilik Önce",
+          title: "Gizlilik önce",
           desc: "Kullanıcı verisini minimum tutuyor, mümkün olduğunda anonim çalışıyoruz.",
         },
         {
-          title: "Uçtan Uca Şifreleme",
-          desc: "Mesajlaşma içeren ürünlerimizde E2E şifreleme standarttır.",
+          title: "Uçtan uca şifreleme",
+          desc: "Mesajlaşma içeren uygulamalarımızda, örneğin AçıkEczane'de, şifreleme standarttır.",
         },
         {
-          title: "KVKK Uyumlu",
+          title: "KVKK uyumlu",
           desc: "Türkiye merkezli olarak KVKK uyumlu altyapıyla çalışıyoruz.",
         },
         {
-          title: "Kullanıcı Odaklı",
+          title: "Kullanıcı odaklı",
           desc: "Sade arayüz, hızlı performans ve gerçek hayatta işe yarayan özellikler.",
         },
       ],
@@ -191,6 +191,34 @@ export const dictionaries = {
       title: "Uygulamalarımızı bugün indirin",
       subtitle: "App Store ve Google Play üzerinden tüm ürünlerimize ulaşabilirsiniz.",
     },
+    home: {
+      slogan: "Adında bug var, uygulamalarında yok.",
+      intro:
+        "İstanbul'da küçük bir ekibiz. Nöbetçi eczane bulmaktan kafe adisyonuna, günlük işler için uygulamalar yapıyoruz.",
+      forPhone: "Telefonunuz için",
+      forBusiness: "İşletmeniz için",
+      spotTitle: "Gece yarısı ilaç lazım olduğunda",
+      spotText: "AçıkEczane, bulunduğunuz yere en yakın nöbetçi eczaneyi gösterir. Kayıt olmanız gerekmez.",
+      spotPoints: [
+        "Türkiye genelinde nöbetçi eczane listesi",
+        "Tek dokunuşla arama ve yol tarifi",
+        "Eczacıya uçtan uca şifreli mesaj",
+      ],
+      spotMore: "Uygulamayı inceleyin",
+      spotImageAlt: "AçıkEczane'de bir nöbetçi eczanenin adresi, telefonu ve haritası",
+    },
+    apps: {
+      acikeczane: { line: "En yakın nöbetçi eczane, eczacıya şifreli mesaj", platform: "iOS ve Android" },
+      sinavkocu: { line: "YKS, LGS ve KPSS için pomodoro ve ders istatistiği", platform: "iOS ve Android" },
+      lumnos: { line: "Dünya genelinde sınav adayları için çalışma takipçisi", platform: "Android, İngilizce" },
+      opero: { line: "Saha, montaj ve üretim işleri için iş ve araç takibi", platform: "Windows" },
+      "opero-online": { line: "Opero'nun tarayıcıdan çalışan sürümü", platform: "Web, 14 gün ücretsiz" },
+      evocafe: { line: "Kafe ve restoranlar için adisyon, masa ve stok", platform: "Windows ve macOS" },
+    },
+    store: {
+      appStore: "App Store'dan indirin",
+      googlePlay: "Google Play'den indirin",
+    },
     about: {
       title: "Hakkımızda",
       subtitle: "Teknoloji ile topluma değer katmayı hedefliyoruz.",
@@ -201,12 +229,12 @@ export const dictionaries = {
       ],
     },
     contact: {
-      title: "İletişime Geç",
+      title: "İletişime geçin",
       subtitle: "Sorularınız veya iş birlikleriniz için bize ulaşın.",
       name: "Adınız",
       email: "E-posta",
       message: "Mesajınız",
-      send: "Mesaj Gönder",
+      send: "Mesajı gönder",
       sending: "Gönderiliyor…",
       success: "Mesajınız iletildi. En kısa sürede dönüş yapacağız.",
       error: "Mesaj gönderilemedi. Lütfen tekrar deneyin.",
@@ -256,7 +284,7 @@ export const dictionaries = {
       eyebrow: "Technology · Mobile & Web Apps",
       title: "Modern apps that simplify everyday life",
       subtitle:
-        "Bugalgo builds privacy-first, user-centric mobile and web applications. Our products reach millions of users on the App Store and Google Play.",
+        "Bugalgo builds privacy-first, user-centric mobile and web applications. Our products are available on the App Store, Google Play and the web.",
     },
     products: {
       title: "Our Products",
@@ -410,6 +438,34 @@ export const dictionaries = {
     cta: {
       title: "Download our apps today",
       subtitle: "All our products are available on the App Store and Google Play.",
+    },
+    home: {
+      slogan: "Bug in the name. Not in the apps.",
+      intro:
+        "We're a small team in Istanbul. From finding an open pharmacy to running a café, we build apps for everyday work.",
+      forPhone: "For your phone",
+      forBusiness: "For your business",
+      spotTitle: "When you need medicine at midnight",
+      spotText: "AçıkEczane shows the on-duty pharmacy closest to you. No sign-up needed.",
+      spotPoints: [
+        "On-duty pharmacies across Türkiye",
+        "One-tap call and directions",
+        "End-to-end encrypted messages to the pharmacist",
+      ],
+      spotMore: "See the app",
+      spotImageAlt: "An on-duty pharmacy's address, phone and map in AçıkEczane",
+    },
+    apps: {
+      acikeczane: { line: "Nearest on-duty pharmacy, encrypted chat with the pharmacist", platform: "iOS and Android, Turkish" },
+      sinavkocu: { line: "Pomodoro timer and subject stats for Turkish exams", platform: "iOS and Android, Turkish" },
+      lumnos: { line: "Study tracker for exam candidates worldwide", platform: "Android" },
+      opero: { line: "Job and vehicle tracking for field, install and production work", platform: "Windows" },
+      "opero-online": { line: "Opero, running in your browser", platform: "Web, 14-day free trial" },
+      evocafe: { line: "Orders, tables and stock for cafés and restaurants", platform: "Windows and macOS" },
+    },
+    store: {
+      appStore: "Download on the App Store",
+      googlePlay: "Get it on Google Play",
     },
     about: {
       title: "About Us",

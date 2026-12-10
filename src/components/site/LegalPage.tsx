@@ -17,46 +17,31 @@ type Props = {
 
 function LegalContent({ title, date, breadcrumbs, productName, productIconUrl, children }: Props) {
   return (
-    <div className="px-4 py-16 sm:py-24">
-      <div className="mx-auto max-w-3xl">
-        <nav className="mb-8 flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
-          {breadcrumbs.map((crumb, i) => (
-            <span key={i} className="flex items-center gap-1">
-              {i > 0 && <span>/</span>}
-              {crumb.href ? (
-                <a href={crumb.href} className="hover:text-foreground">
-                  {crumb.label}
-                </a>
-              ) : (
-                <span className="text-foreground">{crumb.label}</span>
-              )}
-            </span>
-          ))}
-        </nav>
+    <div className="mx-auto max-w-[1120px] px-5 pt-6 pb-24 sm:px-8">
+      <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+        {breadcrumbs.map((crumb, i) => (
+          <span key={i} className="flex items-center gap-2">
+            {i > 0 && <span aria-hidden>/</span>}
+            {crumb.href ? (
+              <a href={crumb.href} className="hover:text-foreground hover:underline">{crumb.label}</a>
+            ) : (
+              <span className="text-foreground">{crumb.label}</span>
+            )}
+          </span>
+        ))}
+      </nav>
 
-        <div className="glass-panel rounded-3xl p-8 shadow-soft sm:p-12">
-          {productIconUrl && productName && (
-            <div className="mb-6 flex items-center gap-3">
-              <img
-                src={productIconUrl}
-                alt={`${productName} app icon`}
-                width={44}
-                height={44}
-                loading="lazy"
-                className="h-11 w-11 rounded-xl object-cover shadow-sm"
-              />
-              <span className="text-base font-semibold text-foreground">{productName}</span>
-            </div>
-          )}
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">{title}</h1>
-          {date && (
-            <p className="mt-2 text-sm text-muted-foreground">{date}</p>
-          )}
-          <div className="prose-content mt-8 space-y-4 text-foreground">
-            {children}
+      <article className="mx-auto mt-10 max-w-[760px] rounded-[20px] bg-card px-6 py-10 sm:px-12 sm:py-14">
+        {productIconUrl && productName && (
+          <div className="mb-6 flex items-center gap-3">
+            <img src={productIconUrl} alt="" width={44} height={44} className="h-11 w-11 rounded-xl" />
+            <span className="text-[17px] font-bold">{productName}</span>
           </div>
-        </div>
-      </div>
+        )}
+        <h1 className="text-3xl font-extrabold tracking-[-0.025em] text-balance sm:text-[38px] sm:leading-tight">{title}</h1>
+        {date && <p className="mt-2 text-[15px] text-muted-foreground">{date}</p>}
+        <div className="legal-content mt-8 space-y-4 text-[17px] leading-[1.65]">{children}</div>
+      </article>
     </div>
   );
 }

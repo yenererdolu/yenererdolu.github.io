@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource-variable/schibsted-grotesk";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -42,48 +43,45 @@
 }
 
 :root {
-  --radius: 0.875rem;
+  --radius: 0.75rem;
 
-  --background: oklch(0.985 0.005 80);
-  --foreground: oklch(0.18 0.02 25);
+  /* Bugalgo paleti */
+  --mist: #E9ECEE;
+  --graphite: #23272B;
+  --stone: #5E666D;
+  --line: #D5DADE;
+  --green: #1E7A5A;
+  --green-tint: #D6EBE2;
+  --logo-red: #C8362D;
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.02 25);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.02 25);
-
-  --primary: oklch(0.5 0.16 25);
-  --primary-foreground: oklch(0.99 0.005 80);
-  --primary-glow: oklch(0.65 0.2 28);
-
-  --secondary: oklch(0.96 0.01 60);
-  --secondary-foreground: oklch(0.22 0.03 25);
-  --secondary-glow: oklch(0.85 0.08 40);
-
-  --muted: oklch(0.95 0.008 60);
-  --muted-foreground: oklch(0.45 0.02 30);
-
-  --accent: oklch(0.94 0.02 50);
-  --accent-foreground: oklch(0.22 0.03 25);
-  --accent-glow: oklch(0.78 0.12 35);
-
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.99 0.005 80);
-
-  --border: oklch(0.9 0.01 60);
-  --input: oklch(0.92 0.01 60);
-  --ring: oklch(0.5 0.16 25);
+  --background: var(--mist);
+  --foreground: var(--graphite);
+  --card: #FFFFFF;
+  --card-foreground: var(--graphite);
+  --popover: #FFFFFF;
+  --popover-foreground: var(--graphite);
+  --primary: var(--green);
+  --primary-foreground: #FFFFFF;
+  --primary-glow: var(--green);
+  --secondary: #DCE0E3;
+  --secondary-foreground: var(--graphite);
+  --secondary-glow: var(--green-tint);
+  --muted: #DCE0E3;
+  --muted-foreground: var(--stone);
+  --accent: var(--green-tint);
+  --accent-foreground: var(--graphite);
+  --accent-glow: var(--green-tint);
+  --destructive: #B42318;
+  --destructive-foreground: #FFFFFF;
+  --border: var(--line);
+  --input: #C3CAD0;
+  --ring: var(--green);
 
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-
-  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
-  --gradient-warm: linear-gradient(135deg, var(--accent-glow), var(--secondary-glow));
-  --shadow-soft: 0 4px 20px -8px color-mix(in oklab, var(--foreground) 18%, transparent);
-  --shadow-elegant: 0 20px 50px -20px color-mix(in oklab, var(--primary) 30%, transparent);
 }
 
 .dark {
@@ -123,57 +121,22 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-feature-settings: "ss01", "cv01";
+    font-family: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 }
 
 @layer utilities {
-  .glass-panel {
-    background: color-mix(in oklab, var(--color-card) 75%, transparent);
-    backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-    border: 1px solid color-mix(in oklab, var(--color-border) 80%, transparent);
-  }
-
-  .bg-gradient-primary {
-    background-image: var(--gradient-primary);
-  }
-
-  .bg-gradient-warm {
-    background-image: var(--gradient-warm);
-  }
-
-  .shadow-soft {
-    box-shadow: var(--shadow-soft);
-  }
-
-  .shadow-elegant {
-    box-shadow: var(--shadow-elegant);
-  }
-
-  .text-balance {
-    text-wrap: balance;
-  }
-}
-
-@keyframes blob {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(30px, -40px) scale(1.08); }
-  66% { transform: translate(-20px, 30px) scale(0.95); }
-}
-
-.animate-blob {
-  animation: blob 22s ease-in-out infinite;
-}
-
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.animate-fade-up {
-  animation: fade-up 0.6s ease-out both;
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+  .bg-logo { background-color: var(--logo-red); }
 }
 
 @keyframes fade-in {
@@ -182,5 +145,16 @@
 }
 
 .animate-fade-in {
-  animation: fade-in 0.2s ease-out both;
+  animation: fade-in 0.15s ease-out both;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fade-in { animation: none; }
+}
+
+/* Yasal sayfa metinleri (.astro içinden gelen HTML) */
+.legal-content a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.legal-content h2 { letter-spacing: -0.015em; }
+.legal-content details { background: var(--mist); border-color: transparent; }
+.legal-content summary { cursor: pointer; font-weight: 600; }

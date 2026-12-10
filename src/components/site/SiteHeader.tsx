@@ -1,131 +1,89 @@
 import { useState } from "react";
-import { Menu, X, Globe } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { Logo } from "@/components/site/Logo";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
-  { href: "/", labelKey: "home" as const, exact: true },
   { href: "/products/", labelKey: "products" as const },
   { href: "/about/", labelKey: "about" as const },
   { href: "/contact/", labelKey: "contact" as const },
 ] as const;
 
+function LangSwitch() {
+  const { lang, setLang } = useLanguage();
+  return (
+    <div className="flex items-center gap-1 text-sm font-medium">
+      {(["tr", "en"] as const).map((l, i) => (
+        <span key={l} className="flex items-center gap-1">
+          {i > 0 && <span className="text-border" aria-hidden>/</span>}
+          <button
+            type="button"
+            onClick={() => setLang(l)}
+            aria-pressed={lang === l}
+            lang={l}
+            className={cn(
+              "rounded px-1 py-0.5 transition-colors",
+              lang === l ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+            )}
+          >
+            {l.toUpperCase()}
+          </button>
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export function SiteHeader() {
-  const { lang, setLang, t } = useLanguage();
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full">
-      <div className="mx-auto mt-3 max-w-6xl px-4">
-        <div className="glass-panel flex items-center justify-between rounded-2xl px-4 py-3 shadow-soft">
-          <a href="/" className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-primary text-sm font-bold text-primary-foreground shadow-soft">
-              B
-            </span>
-            <span className="text-lg font-semibold tracking-tight text-foreground">
-              Bugalgo
-            </span>
-          </a>
+    <header className="sticky top-0 z-40 w-full border-b border-transparent bg-background/90 backdrop-blur-sm">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-card focus:px-3 focus:py-2">
+        {t.nav.home}
+      </a>
+      <div className="mx-auto flex max-w-[1120px] items-center gap-8 px-5 py-5 sm:px-8">
+        <Logo />
+        <nav className="ml-auto hidden items-center gap-7 text-[15px] font-medium md:flex">
+          {NAV_ITEMS.map((item) => (
+            <a key={item.href} href={item.href} className="text-muted-foreground transition-colors hover:text-foreground">
+              {t.nav[item.labelKey]}
+            </a>
+          ))}
+        </nav>
+        <div className="hidden md:block">
+          <LangSwitch />
+        </div>
+        <button
+          type="button"
+          className="ml-auto inline-flex h-10 w-10 items-center justify-center rounded-lg text-foreground hover:bg-muted md:hidden"
+          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? "Menüyü kapat" : "Menüyü aç"}
+          aria-expanded={open}
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </div>
 
-          <nav className="hidden items-center gap-1 md:flex">
+      {open && (
+        <div className="border-t border-border bg-background px-5 pb-5 md:hidden animate-fade-in">
+          <nav className="flex flex-col py-2">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                onClick={() => setOpen(false)}
+                className="py-3 text-lg font-medium text-foreground"
               >
                 {t.nav[item.labelKey]}
               </a>
             ))}
           </nav>
-
-          <div className="flex items-center gap-2">
-            <div className="hidden items-center gap-1 rounded-full border border-border bg-card/60 p-1 text-xs font-medium md:flex">
-              <Globe className="ml-1 h-3.5 w-3.5 text-muted-foreground" aria-hidden />
-              <button
-                type="button"
-                onClick={() => setLang("tr")}
-                className={cn(
-                  "rounded-full px-2 py-0.5 transition-colors",
-                  lang === "tr"
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-                aria-pressed={lang === "tr"}
-              >
-                TR
-              </button>
-              <button
-                type="button"
-                onClick={() => setLang("en")}
-                className={cn(
-                  "rounded-full px-2 py-0.5 transition-colors",
-                  lang === "en"
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-                aria-pressed={lang === "en"}
-              >
-                EN
-              </button>
-            </div>
-
-            <button
-              type="button"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card/60 text-foreground md:hidden"
-              onClick={() => setOpen((v) => !v)}
-              aria-label="Toggle navigation"
-              aria-expanded={open}
-            >
-              {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
-          </div>
+          <LangSwitch />
         </div>
-
-        {open && (
-          <div className="glass-panel mt-2 rounded-2xl p-3 shadow-soft md:hidden animate-fade-in">
-            <nav className="flex flex-col">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                >
-                  {t.nav[item.labelKey]}
-                </a>
-              ))}
-              <div className="mt-2 flex items-center gap-1 rounded-full border border-border bg-card/60 p-1 text-xs font-medium">
-                <Globe className="ml-1 h-3.5 w-3.5 text-muted-foreground" aria-hidden />
-                <button
-                  type="button"
-                  onClick={() => setLang("tr")}
-                  className={cn(
-                    "rounded-full px-2 py-0.5 transition-colors",
-                    lang === "tr"
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  TR
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLang("en")}
-                  className={cn(
-                    "rounded-full px-2 py-0.5 transition-colors",
-                    lang === "en"
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  EN
-                </button>
-              </div>
-            </nav>
-          </div>
-        )}
-      </div>
+      )}
     </header>
   );
 }
